@@ -128,10 +128,8 @@ public class JdbcUserRepository implements UserRepository {
             }
          }
       } catch (SQLException e) {
-         // Handle the exception
-         System.out.println(e.getMessage());
+         throw new IllegalStateException("Could not save user", e);
       }
-      return user;
    }
 
    @Override
